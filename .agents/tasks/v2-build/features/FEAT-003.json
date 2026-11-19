@@ -1,0 +1,55 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Phases 5 and 6 — All 9 remaining content sections (About, Projects, Currently Building, Skills, Journey, Beyond Technology, Explorer Map, Terminal, Contact) + interactive features (terminal commands, Konami easter egg, ambient sound toggle, live building status). Depends on FEAT-001 (UI primitives, SectionWrapper) and FEAT-002 (GSAP ScrollTrigger setup, page.tsx structure). Each section is a separate component in components/sections/. The homepage page.tsx is updated once to import and render all sections in order.",
+  "status": "completed",
+  "steps": [
+    "1. AboutSection (components/sections/AboutSection.tsx). data-env='cosmic'. Colour: bg-about-bg, accent text-about-accent. Content: photo placeholder (SVGFallback with Lucide User icon — no emoji), authentic bio text: 'I'm Anirudha — a curious mind exploring technology, product development, entrepreneurship and everything in between. I enjoy turning ideas into practical digital experiences.' Two-column layout on desktop. GSAP sectionReveal on mount (fadeInUp for text block). Semantic <section id='about'> with <h2>About Me</h2>.",
+
+    "2. ProjectsSection (components/sections/ProjectsSection.tsx). data-env='neo'. bg-projects-bg, acid text-projects-acid. Static data array for NexLedger and Sutra. Each ProjectCard: title, one-paragraph description (real features from spec), tech tags (Tag component), status badge (Badge — NexLedger: 'Completed', Sutra: 'In Development'), SVGFallback thumbnail with Lucide Smartphone (NexLedger) / Lucide Building2 (Sutra) — absolutely no emoji, no fake screenshots. Card hover: subtle scale(1.02) + border glow using projects-acid at 30% opacity. GSAP stagger reveal. <section id='projects'> with <h2>Selected Projects</h2>.",
+
+    "3. CurrentlyBuildingSection (components/sections/CurrentlyBuildingSection.tsx). data-env='neo'. Live Building Status widget at top: a pulsing green dot (CSS animation, respects prefers-reduced-motion) + text 'Currently building' — this is the 'live building status widget'. Static list: at least 2 real items from Anirudh's context (e.g. 'Portfolio V2 — this site, full-stack Next.js rebuild' and 'Exploring AI-assisted product development workflows'). Each item has title, description, status chip. <section id='currently-building'> with <h2>Currently Building</h2>.",
+
+    "4. SkillsSection (components/sections/SkillsSection.tsx). data-env='neo'. bg-skills-bg (same as projects). Categories: Development, Product, Tools, Business, Currently Learning. Each skill is a SkillTag with level chip (Experienced/Familiar/Learning in different accent tones). Static data: Development — TypeScript, React, Next.js, Node.js, Android (Java/Kotlin), SQL (Experienced); Tailwind, React Three Fiber, GSAP (Familiar); Rust, Go (Learning). Product — Product Strategy, User Research, Wireframing (Experienced); No-code Tools (Familiar). Tools — Git, Figma, Supabase, Vercel (Experienced); Docker (Familiar). Business — Entrepreneurship basics, Market Research (Familiar). Currently Learning — AI/ML fundamentals, System Design. GSAP stagger per category. <section id='skills'> with <h2>Skills</h2>.",
+
+    "5. JourneySection (components/sections/JourneySection.tsx). data-env='cosmic'. bg-about-bg, accent-about-accent. Interactive vertical timeline. Static milestones (no lorem ipsum): e.g. '2019 — Started CS fundamentals and fell in love with building things'; '2021 — Built first Android app'; '2022 — Started freelance product experiments'; '2023 — Launched NexLedger on Play Store'; '2024 — Started Sutra, society management platform'; '2025 — Building V2 portfolio, exploring AI-driven products'. Each milestone: year badge, title, one-sentence description. Active milestone highlighted on scroll (IntersectionObserver). No emoji. <section id='journey'> with <h2>My Journey</h2>.",
+
+    "6. BeyondTechSection (components/sections/BeyondTechSection.tsx). data-env='cosmic'. Personal interests: Travel, Nature, Gym, Exploration, Personal Finance. Each interest rendered as a card with a Lucide icon (MapPin, TreePine, Dumbbell, Compass, TrendingUp respectively) + title + one sentence. No emoji. GSAP stagger reveal. <section id='beyond-tech'> with <h2>Beyond Technology</h2>.",
+
+    "7. ExplorerMapSection (components/sections/ExplorerMapSection.tsx). data-env='ocean'. bg-contact-bg. Leaflet map, dynamically imported (ssr:false) using next/dynamic. Static pins array: at least 3 locations (home city + 2 visited/future places relevant to Anirudh — use real Indian cities e.g. Bengaluru, Mumbai, Goa). Each pin uses a Leaflet marker with custom icon (SVG marker, no emoji). Map container must have a fixed height (400px) and be responsive. Add OpenStreetMap tile layer attribution. <section id='explorer-map'> with <h2>Explorer Map</h2>. Note: Leaflet requires window, so the import must be dynamic.",
+
+    "8. TerminalSection (components/sections/TerminalSection.tsx) + components/terminal/Terminal.tsx. data-env='neo'. The Terminal component is the full interactive element. Layout: dark card (bg #111315, border neo-acid at 20%), header bar with 3 dots (Lucide Circle icons, NOT coloured emoji dots — use CSS bg-red-500/bg-yellow-400/bg-green-500 circles), scrollable output area, input field. Commands to implement in components/terminal/commands.ts (pure functions, return string[]): help — lists all commands; about — returns Anirudh bio paragraph; projects — lists NexLedger and Sutra with status; skills — lists skill categories; journey — lists timeline milestones; contact — returns email and social handles; clear — clears terminal output. All command responses use real content from the spec. Input accepts keyboard Enter. Mobile-friendly: input is a standard <input> that opens mobile keyboard. <section id='terminal'> with <h2>Interactive Terminal</h2>.",
+
+    "9. ContactSection (components/sections/ContactSection.tsx). data-env='ocean'. bg-contact-bg, aqua text-contact-aqua. Form fields: name, email, message (all required). Honeypot field: <input name='website' tabIndex={-1} style={{display:'none'}} /> — not shown to user, server rejects if filled. Client validation via Zod schema (identical shape to server schema). Error states per field. Submit calls POST /api/contact. Success state: replace form with success message ('Message sent — I'll get back to you soon.'). Error state: show error text. Social links row: GitHub (Lucide Github icon), Instagram (Lucide Instagram icon), Email (Lucide Mail icon) — NO emoji. <section id='contact'> with <h2>Contact</h2>.",
+
+    "10. KonamiEasterEgg (components/animations/KonamiEgg.tsx). useEffect listens for the Konami sequence: ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a. On match: render a brief fullscreen overlay with a fun message in display font ('You found it. Building ideas into products — one line at a time.') + Lucide Sparkles icon, fades in and auto-dismisses after 3s. No emoji. Mount once in app/(public)/page.tsx.",
+
+    "11. AmbientSoundToggle (components/ui/AmbientSoundToggle.tsx). A floating bottom-right button (Lucide Volume2 / VolumeX icon — no emoji). OFF by default. On click: creates an AudioContext and plays a soft ambient tone (simple OscillatorNode, triangle wave, gain 0.03, 220Hz). Toggles on/off. Shows 'Ambient sound' tooltip on hover. Mounted in app/(public)/page.tsx below all sections.",
+
+    "12. Update app/(public)/page.tsx to import and render all sections in this order: HeroSection (id=hero), AboutSection (id=about), ProjectsSection (id=projects), CurrentlyBuildingSection (id=currently-building), SkillsSection (id=skills), JourneySection (id=journey), BeyondTechSection (id=beyond-tech), ExplorerMapSection (id=explorer-map), TerminalSection (id=terminal), ContactSection (id=contact). Then below: KonamiEasterEgg, AmbientSoundToggle. Add a site-wide <nav> in app/layout.tsx with anchor links to each section id using Lucide icons — no emoji. The nav uses Framer Motion for show/hide on scroll direction.",
+
+    "13. GSAP ScrollTrigger scroll-reveal: each section component calls useGSAP (from @gsap/react) to register a sectionReveal tween on its main content container using the preset from lib/animations/gsap.ts. Wrap each in a matchMedia check: if (prefers-reduced-motion) skip. This covers all 9 sections from steps 1-9.",
+
+    "14. Delete .gitkeep from components/terminal/ once Terminal.tsx is created."
+  ],
+  "acceptance_criteria": [
+    "npm run build exits 0",
+    "All 10 sections present in page.tsx: hero, about, projects, currently-building, skills, journey, beyond-tech, explorer-map, terminal, contact",
+    "Each section has the correct data-env attribute and uses its colour environment's bg/accent Tailwind tokens",
+    "No emoji used as visual design in any section — Lucide icons only",
+    "No lorem ipsum — all text is real content from the spec",
+    "Terminal responds to: help, about, projects, skills, journey, contact, clear",
+    "Konami code triggers overlay (verify by reading code — no runtime test possible at build time)",
+    "Ambient sound toggle is off by default (default state = off in component useState)",
+    "Live building status widget present in CurrentlyBuildingSection with pulsing indicator",
+    "ExplorerMapSection uses Leaflet via dynamic import (ssr:false) — no SSR error",
+    "Contact form has honeypot field (name='website', display:none)",
+    "prefers-reduced-motion respected in all GSAP animations and cursor"
+  ],
+  "verification": [
+    "cd d:/website/v2 && npm run typecheck",
+    "cd d:/website/v2 && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
