@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#101C1A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D1A28;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Accent line -->
+  <rect x="80" y="260" width="4" height="110" fill="#B6F09C" rx="2" />
+
+  <!-- Name -->
+  <text
+    x="112"
+    y="310"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="72"
+    font-weight="700"
+    fill="#E9E7DF"
+    letter-spacing="-2"
+  >Anirudh Kurgund</text>
+
+  <!-- Tagline -->
+  <text
+    x="112"
+    y="358"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="28"
+    font-weight="400"
+    fill="#B6F09C"
+    letter-spacing="1"
+  >Building ideas into products.</text>
+
+  <!-- Domain -->
+  <text
+    x="112"
+    y="540"
+    font-family="'Courier New', Courier, monospace"
+    font-size="18"
+    fill="#E9E7DF"
+    opacity="0.4"
+  >anirudhkurgund.dpdns.org</text>
+</svg>

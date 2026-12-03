@@ -1,0 +1,10 @@
+export { default as HeroSection } from "./HeroSection";
+export { default as AboutSection } from "./AboutSection";
+export { default as ProjectsSection } from "./ProjectsSection";
+export { default as CurrentlyBuildingSection } from "./CurrentlyBuildingSection";
+export { default as SkillsSection } from "./SkillsSection";
+export { default as JourneySection } from "./JourneySection";
+export { default as BeyondTechSection } from "./BeyondTechSection";
+export { default as ExplorerMapSection } from "./ExplorerMapSection";
+export { default as TerminalSection } from "./TerminalSection";
+export { default as ContactSection } from "./ContactSection";

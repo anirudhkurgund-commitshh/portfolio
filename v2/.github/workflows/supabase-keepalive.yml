@@ -1,0 +1,23 @@
+name: Supabase Keep-Alive
+
+# Runs every 5 days to prevent Supabase free tier from pausing
+# (Free tier pauses after 7 days of inactivity)
+on:
+  schedule:
+    - cron: "0 8 */5 * *"   # Every 5 days at 8:00 AM UTC
+  workflow_dispatch:          # Also allows manual trigger
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -s \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/site_content?select=id&limit=1" \
+            -o /dev/null -w "Status: %{http_code}\n"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}

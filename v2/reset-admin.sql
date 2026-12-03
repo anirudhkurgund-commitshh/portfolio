@@ -1,0 +1,1 @@
+UPDATE admin_users SET password_hash = '$2a$12$dXR1kvY.1YMp5uhluFSJG.9v8ZfiGlggh0C7bDBJCXC4iUOGPZjgK' WHERE email = 'anirudhkurgund@gmail.com';

@@ -1,0 +1,33 @@
+/* ============================================================================
+   Four colour environments as CSS custom properties (runtime theming hooks).
+   Tailwind tokens live in tailwind.config.ts; these variables let a section
+   switch its environment via a data-env attribute for runtime theming.
+   ========================================================================== */
+
+[data-env="organic"] {
+  --env-bg: #101c1a;
+  --env-accent: #b6f09c;
+  --env-warm: #d6bfa4;
+  --env-light: #e9e7df;
+}
+
+[data-env="cosmic"] {
+  --env-bg: #171322;
+  --env-accent: #a78bfa;
+  --env-coral: #ff8c69;
+  --env-mist: #e8e0f5;
+}
+
+[data-env="neo"] {
+  --env-bg: #111315;
+  --env-accent: #d5ff00;
+  --env-orange: #ff704f;
+  --env-chalk: #f1f0e8;
+}
+
+[data-env="ocean"] {
+  --env-bg: #101b2d;
+  --env-accent: #6ee7d8;
+  --env-amber: #f2b880;
+  --env-ice: #e6ecf4;
+}
