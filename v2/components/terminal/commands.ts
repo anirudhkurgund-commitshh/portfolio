@@ -88,7 +88,7 @@ export const commandMap: Record<string, () => CommandResult> = {
     return [
       "Contact",
       "──────────────────────────────────────────",
-      "Email:    anirudhurgund15@gmail.com",
+      "Email:    anirudhkurgund@gmail.com",
       "GitHub:   github.com/anirudhkurgund-commitshh",
       "Instagram: instagram.com/anirudh_kurgund_1298",
       "",

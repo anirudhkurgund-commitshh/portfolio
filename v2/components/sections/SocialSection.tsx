@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from "react";
 
 const INSTAGRAM_URL = "https://instagram.com/anirudh_kurgund_1298";
 const GITHUB_URL    = "https://github.com/anirudhkurgund-commitshh";
-const EMAIL         = "anirudhurgund15@gmail.com";
+const EMAIL         = "anirudhkurgund@gmail.com";
 const LINKEDIN_URL  = "https://linkedin.com/in/anirudhkurgund";
 const TELEGRAM_URL  = "https://t.me/Anirudh_kurgund_1298";
 const SNAPCHAT_URL  = "https://snapchat.com/add/anirudh_kurgund";

@@ -145,7 +145,7 @@ export default function SiteFooter() {
               onMouseEnter={(e) => { e.currentTarget.style.color = "#6EE7D8"; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = "rgba(230,236,244,0.35)"; }}
             ><Instagram size={18} strokeWidth={1.5} /></a>
-            <a href="mailto:anirudhurgund15@gmail.com" aria-label="Email"
+            <a href="mailto:anirudhkurgund@gmail.com" aria-label="Email"
               style={{ color: "rgba(230,236,244,0.35)", transition: "color 0.2s" }}
               onMouseEnter={(e) => { e.currentTarget.style.color = "#6EE7D8"; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = "rgba(230,236,244,0.35)"; }}
