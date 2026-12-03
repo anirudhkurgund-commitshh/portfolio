@@ -101,7 +101,7 @@ export function verifySessionToken(
 export function setSessionCookie(res: NextResponse, token: string): void {
   res.cookies.set("admin_session", token, {
     httpOnly: true,
-    sameSite: "strict",
+    sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     maxAge: 86400,
     path: "/",
