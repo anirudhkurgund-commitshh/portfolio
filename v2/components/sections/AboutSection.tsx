@@ -187,7 +187,7 @@ export default function AboutSection({ id }: AboutSectionProps) {
               color: "rgba(167,139,250,0.4)",
             }}
           >
-            Anirudh Kurgund — Mangalore, India
+            Anirudh Kurgund — Belagavi, India
           </p>
         </div>
 

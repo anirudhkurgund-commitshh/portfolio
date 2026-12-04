@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import { MapPin, TreePine, Dumbbell, Compass, TrendingUp } from "lucide-react";
+import { MapPin, TreePine, Compass, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import gsap from "gsap";
 import { registerGSAP } from "@/lib/animations/gsap";
@@ -25,12 +25,6 @@ const INTERESTS: Interest[] = [
     icon: TreePine,
     description:
       "Time outdoors resets perspective. Mountains, trails and open skies are where I do some of my best thinking.",
-  },
-  {
-    title: "Gym",
-    icon: Dumbbell,
-    description:
-      "Consistency in physical training mirrors the discipline required in long product cycles — small efforts compound over time.",
   },
   {
     title: "Exploration",
