@@ -10,12 +10,6 @@ import { requireAdminSession } from "@/lib/admin/guard";
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 const MAX_SIZE = 4 * 1024 * 1024; // 4 MB (Vercel limit)
-
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
 const BUCKET = "media";
 
 const DeleteSchema = z.object({ id: z.string().uuid() });
