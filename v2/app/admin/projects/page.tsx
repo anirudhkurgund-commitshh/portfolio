@@ -299,7 +299,7 @@ export default function AdminProjectsPage() {
   );
 }
 
-const inputCls = "w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm outline-none focus:border-white/40 transition";
+const inputCls = "w-full rounded-lg border border-white/20 px-3 py-2 text-sm outline-none focus:border-white/40 transition";
 
 function Field({ label, children, required, className }: { label: string; children: React.ReactNode; required?: boolean; className?: string }) {
   return (

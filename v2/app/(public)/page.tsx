@@ -14,6 +14,7 @@ import BehindTheScreenSection from "@/components/sections/BehindTheScreenSection
 import SocialSection from "@/components/sections/SocialSection";
 import SiteFooter from "@/components/ui/SiteFooter";
 import RevealWrapper from "@/components/animations/RevealWrapper";
+import SectionProgress from "@/components/ui/SectionProgress";
 
 export default function HomePage() {
   return (
@@ -33,6 +34,7 @@ export default function HomePage() {
       <SectionTransitions />
       <KonamiEgg />
       <AmbientSoundToggle />
+      <SectionProgress />
     </main>
   );
 }

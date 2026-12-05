@@ -49,7 +49,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="flex min-h-screen" style={{ background: "#111315", color: "#e8e8e0" }}>
+    <div className="admin-panel flex min-h-screen" style={{ background: "#111315", color: "#e8e8e0" }}>
       <AdminFetchPatch />
 
       {/* Sidebar */}
