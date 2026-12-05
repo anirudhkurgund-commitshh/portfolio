@@ -288,6 +288,7 @@ export default function AdminMediaPage() {
                               type="button"
                               onClick={() => { fileRefs.current[slot.slot_key]?.click(); }}
                               disabled={isUploading !== null}
+                              style={{ position: "relative", overflow: "hidden" }}
                               className={`mt-auto flex items-center justify-center gap-1.5 cursor-pointer rounded border px-2 py-1.5 text-xs font-medium transition-colors ${
                                 isUploading
                                   ? "opacity-50 cursor-not-allowed border-white/10 text-white/40"
@@ -298,18 +299,25 @@ export default function AdminMediaPage() {
                             >
                               <Upload size={11} />
                               {isUploading ? "Uploading..." : pending ? "Upload Image" : "Replace"}
+                              <input
+                                ref={(el) => { fileRefs.current[slot.slot_key] = el; }}
+                                type="file"
+                                accept="image/*"
+                                disabled={isUploading !== null}
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) handleSlotUpload(slot.slot_key, slot.section_key, file);
+                                }}
+                                style={{
+                                  position: "absolute",
+                                  inset: 0,
+                                  opacity: 0,
+                                  cursor: "pointer",
+                                  width: "100%",
+                                  height: "100%",
+                                }}
+                              />
                             </button>
-                            <input
-                              ref={(el) => { fileRefs.current[slot.slot_key] = el; }}
-                              type="file"
-                              accept="image/*"
-                              style={{ display: "none" }}
-                              disabled={isUploading !== null}
-                              onChange={(e) => {
-                                const file = e.target.files?.[0];
-                                if (file) handleSlotUpload(slot.slot_key, slot.section_key, file);
-                              }}
-                            />
                           </div>
                         </div>
                       );
