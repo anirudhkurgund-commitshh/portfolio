@@ -142,14 +142,14 @@ export default function BehindTheScreenAdminPage() {
             <div className="flex flex-col gap-1.5">
               <label className="text-xs opacity-50 uppercase tracking-widest">Category</label>
               <select value={form.category} onChange={(e) => setForm((p) => ({ ...p, category: e.target.value as Category }))}
-                className="rounded bg-white/8 border border-white/15 px-3 py-2 text-sm">
+                style={{ background: "#1e2128", color: "#e8e8e0", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "6px", padding: "8px 12px", fontSize: "0.875rem" }}>
                 {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
               </select>
             </div>
             <div className="flex flex-col gap-1.5">
               <label className="text-xs opacity-50 uppercase tracking-widest">Published</label>
               <select value={form.is_published ? "1" : "0"} onChange={(e) => setForm((p) => ({ ...p, is_published: e.target.value === "1" }))}
-                className="rounded bg-white/8 border border-white/15 px-3 py-2 text-sm">
+                style={{ background: "#1e2128", color: "#e8e8e0", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "6px", padding: "8px 12px", fontSize: "0.875rem" }}>
                 <option value="1">Published</option>
                 <option value="0">Hidden</option>
               </select>
@@ -157,22 +157,26 @@ export default function BehindTheScreenAdminPage() {
             <div className="sm:col-span-2 flex flex-col gap-1.5">
               <label className="text-xs opacity-50 uppercase tracking-widest">Title *</label>
               <input value={form.title} onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-                className="rounded bg-white/8 border border-white/15 px-3 py-2 text-sm" placeholder="What are you currently doing?" />
+                style={{ background: "#1e2128", color: "#e8e8e0", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "6px", padding: "8px 12px", fontSize: "0.875rem" }}
+                placeholder="What are you currently doing?" />
             </div>
             <div className="sm:col-span-2 flex flex-col gap-1.5">
               <label className="text-xs opacity-50 uppercase tracking-widest">Detail (expandable)</label>
               <textarea value={form.detail ?? ""} onChange={(e) => setForm((p) => ({ ...p, detail: e.target.value }))} rows={3}
-                className="rounded bg-white/8 border border-white/15 px-3 py-2 text-sm resize-none" placeholder="Optional expanded description..." />
+                style={{ background: "#1e2128", color: "#e8e8e0", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "6px", padding: "8px 12px", fontSize: "0.875rem", resize: "none" }}
+                placeholder="Optional expanded description..." />
             </div>
             <div className="flex flex-col gap-1.5">
               <label className="text-xs opacity-50 uppercase tracking-widest">Link URL</label>
               <input value={form.link_url ?? ""} onChange={(e) => setForm((p) => ({ ...p, link_url: e.target.value }))}
-                className="rounded bg-white/8 border border-white/15 px-3 py-2 text-sm" placeholder="https://..." />
+                style={{ background: "#1e2128", color: "#e8e8e0", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "6px", padding: "8px 12px", fontSize: "0.875rem" }}
+                placeholder="https://..." />
             </div>
             <div className="flex flex-col gap-1.5">
               <label className="text-xs opacity-50 uppercase tracking-widest">Link Label</label>
               <input value={form.link_label ?? ""} onChange={(e) => setForm((p) => ({ ...p, link_label: e.target.value }))}
-                className="rounded bg-white/8 border border-white/15 px-3 py-2 text-sm" placeholder="View project" />
+                style={{ background: "#1e2128", color: "#e8e8e0", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "6px", padding: "8px 12px", fontSize: "0.875rem" }}
+                placeholder="View project" />
             </div>
           </div>
           <div className="flex gap-3 mt-5">
