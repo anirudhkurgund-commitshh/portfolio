@@ -33,7 +33,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   async function handleLogout() {
     await fetch("/api/admin/auth", { method: "DELETE", credentials: "include" });
-    router.push("/admin/login");
+    router.push("/");
   }
 
   // Don't show sidebar on login page

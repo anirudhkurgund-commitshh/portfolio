@@ -373,10 +373,11 @@ export default function SocialSection() {
         NODE_CFG.forEach((n, i) => { angles[i] += n.orbitSpeed * dt; });
       }
 
-      // Compute node positions
+      // Compute node positions — scale orbit radii to canvas width
+      const scale = Math.min(1, W / 400);
       const positions = NODE_CFG.map((n, i) => ({
-        x: cx + n.orbitRadius * Math.cos(angles[i]),
-        y: cy + n.orbitRadius * Math.sin(angles[i]),
+        x: cx + n.orbitRadius * scale * Math.cos(angles[i]),
+        y: cy + n.orbitRadius * scale * Math.sin(angles[i]),
       }));
       nodePosRef.current = positions;
 
@@ -384,7 +385,7 @@ export default function SocialSection() {
       NODE_CFG.forEach((n, i) => {
         const isActive = activeRef.current === n.id;
         ctx.beginPath();
-        ctx.arc(cx, cy, n.orbitRadius, 0, Math.PI * 2);
+        ctx.arc(cx, cy, n.orbitRadius * scale, 0, Math.PI * 2);
         ctx.strokeStyle = isActive ? `${n.color}20` : `${n.color}0A`;
         ctx.lineWidth = 0.5;
         ctx.setLineDash([2, 10]);
@@ -542,6 +543,30 @@ export default function SocialSection() {
 
   const handleMouseLeave = () => { activeRef.current = null; setActive(null); };
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    const rect = e.currentTarget.getBoundingClientRect();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const mx = touch.clientX - rect.left;
+    const my = touch.clientY - rect.top;
+    nodePosRef.current.forEach((pos, i) => {
+      const dx = mx * scaleX - pos.x;
+      const dy = my * scaleY - pos.y;
+      if (Math.sqrt(dx*dx + dy*dy) < 32) {
+        const n = NODE_CFG[i];
+        activeRef.current = n.id;
+        setActive(n.id);
+        setTimeout(() => {
+          if (n.target === "_blank") window.open(n.href, "_blank", "noopener,noreferrer");
+          else window.location.href = n.href;
+        }, 150);
+      }
+    });
+  };
+
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const canvas = canvasRef.current;
@@ -599,6 +624,7 @@ export default function SocialSection() {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             onClick={handleClick}
+            onTouchStart={handleTouchStart}
             style={{
               position: "absolute", inset: 0,
               cursor: active ? "pointer" : "default",
