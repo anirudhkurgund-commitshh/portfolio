@@ -284,7 +284,10 @@ export default function AdminMediaPage() {
                             )}
 
                             {/* Upload button */}
-                            <label
+                            <button
+                              type="button"
+                              onClick={() => { fileRefs.current[slot.slot_key]?.click(); }}
+                              disabled={isUploading !== null}
                               className={`mt-auto flex items-center justify-center gap-1.5 cursor-pointer rounded border px-2 py-1.5 text-xs font-medium transition-colors ${
                                 isUploading
                                   ? "opacity-50 cursor-not-allowed border-white/10 text-white/40"
@@ -295,18 +298,18 @@ export default function AdminMediaPage() {
                             >
                               <Upload size={11} />
                               {isUploading ? "Uploading..." : pending ? "Upload Image" : "Replace"}
-                              <input
-                                ref={(el) => { fileRefs.current[slot.slot_key] = el; }}
-                                type="file"
-                                accept="image/*"
-                                className="sr-only"
-                                disabled={isUploading !== null}
-                                onChange={(e) => {
-                                  const file = e.target.files?.[0];
-                                  if (file) handleSlotUpload(slot.slot_key, slot.section_key, file);
-                                }}
-                              />
-                            </label>
+                            </button>
+                            <input
+                              ref={(el) => { fileRefs.current[slot.slot_key] = el; }}
+                              type="file"
+                              accept="image/*"
+                              style={{ display: "none" }}
+                              disabled={isUploading !== null}
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) handleSlotUpload(slot.slot_key, slot.section_key, file);
+                              }}
+                            />
                           </div>
                         </div>
                       );
@@ -324,30 +327,35 @@ export default function AdminMediaPage() {
                 <span className="font-semibold text-sm">General Media Library</span>
                 <p className="text-xs opacity-40 mt-0.5">Unslotted uploads — not tied to a specific section</p>
               </div>
-              <label className="flex items-center gap-2 cursor-pointer rounded border border-white/15 bg-white/5 hover:bg-white/8 px-3 py-1.5 text-xs font-medium transition">
+              <button
+                type="button"
+                onClick={() => { document.getElementById('general-upload-input')?.click(); }}
+                className="flex items-center gap-2 rounded border border-white/15 bg-white/5 hover:bg-white/8 px-3 py-1.5 text-xs font-medium transition"
+              >
                 <Upload size={12} />
                 Upload
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    setUploading("__general__");
-                    setError(null);
-                    try {
-                      const fd = new FormData();
-                      fd.append("file", file);
-                      fd.append("alt", file.name);
-                      const res = await fetch("/api/admin/media", { method: "POST", body: fd });
-                      if (!res.ok) { const j = await res.json(); setError(j.error ?? "Upload failed"); }
-                      else await fetchAssets();
-                    } catch { setError("Upload failed"); }
-                    finally { setUploading(null); }
-                  }}
-                />
-              </label>
+              </button>
+              <input
+                id="general-upload-input"
+                type="file"
+                accept="image/*"
+                style={{ display: "none" }}
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  setUploading("__general__");
+                  setError(null);
+                  try {
+                    const fd = new FormData();
+                    fd.append("file", file);
+                    fd.append("alt", file.name);
+                    const res = await fetch("/api/admin/media", { method: "POST", body: fd });
+                    if (!res.ok) { const j = await res.json(); setError(j.error ?? "Upload failed"); }
+                    else await fetchAssets();
+                  } catch { setError("Upload failed"); }
+                  finally { setUploading(null); }
+                }}
+              />
             </div>
 
             <div className="p-4">
