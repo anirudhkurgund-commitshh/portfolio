@@ -107,13 +107,10 @@ export async function middleware(req: NextRequest) {
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
     "style-src 'self' 'unsafe-inline'",
-    // In development Next.js Fast Refresh uses eval(); allow it only then.
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-    // Dev HMR websocket connects to localhost.
-    `connect-src 'self' https://*.supabase.co wss://*.supabase.co${isDev ? " ws://localhost:* http://localhost:*" : ""}`,
+    `script-src 'self' 'unsafe-inline' 'unsafe-eval'`,
+    `connect-src 'self' https://*.supabase.co wss://*.supabase.co`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",
-    "upgrade-insecure-requests",
   ].join("; ");
 
   // Admin route protection
